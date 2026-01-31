@@ -1,0 +1,465 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tinta Sangre Studio - Professional Tattoo Art</title>
+    <link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&family=Pirata+One&display=swap" rel="stylesheet">
+    <style>
+        /* Fuente clásica de GTA */
+        @font-face {
+            font-family: 'Pricedown';
+            src: url('https://fonts.cdnfonts.com/s/14810/pricedown bl.woff') format('woff');
+        }
+
+        :root {
+            --gta-verde: #2ecc71; /* Grove Street */
+            --gta-amarillo: #f1c40f; /* Amarillo Misión */
+            --gta-negro-fondo: #121212;
+            --blanco: #ffffff;
+        }
+
+        body {
+            font-family: 'Oswald', sans-serif;
+            margin: 0; padding: 0;
+            background-color: var(--gta-negro-fondo);
+            color: #ccc;
+            line-height: 1.6;
+            overflow-x: hidden;
+            text-transform: uppercase; 
+        }
+
+        /* --- PORTADA OPTIMIZADA --- */
+        .hero {
+            background-image: 
+                linear-gradient(rgba(0,0,0,0.3), rgba(18,18,18,1)),
+                url('tintasangre/Captura.PNG');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            width: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            box-sizing: border-box;
+            border-bottom: 8px solid var(--blanco);
+        }
+
+        .titulo-gta {
+            font-family: 'Pricedown', sans-serif;
+            font-size: clamp(4rem, 18vw, 9rem); /* Se adapta perfectamente al tamaño de pantalla */
+            color: var(--blanco);
+            text-shadow: 8px 8px 0px #000;
+            margin: 0;
+            line-height: 0.9;
+            letter-spacing: -2px;
+            filter: drop-shadow(0 0 10px rgba(0,0,0,0.5));
+        }
+
+        .subtitulo-hero {
+            font-family: 'Oswald', sans-serif;
+            font-size: clamp(1rem, 4vw, 1.8rem);
+            letter-spacing: 6px;
+            color: var(--gta-verde);
+            background: rgba(0,0,0,0.8);
+            padding: 5px 20px;
+            margin-top: 15px;
+            border: 2px solid var(--gta-verde);
+        }
+
+        /* --- RESPONSIVE MOBILE PORTADA --- */
+        @media (max-width: 768px) {
+            .hero {
+                background-position: 70% center; /* Ajuste para que la imagen se vea mejor en móvil */
+            }
+            .titulo-gta {
+                text-shadow: 5px 5px 0px #000;
+            }
+        }
+
+        /* --- MENÚ HAMBURGUESA --- */
+        .menu-hamburguesa {
+            position: fixed;
+            top: 15px; right: 15px;
+            z-index: 1001;
+            background-color: var(--blanco);
+            color: #000;
+            padding: 10px 20px;
+            border: 3px solid #000;
+            cursor: pointer;
+            font-family: 'Pricedown', sans-serif;
+            font-size: 1.2rem;
+        }
+
+        .nav-overlay {
+            position: fixed;
+            top: 0; right: -100%;
+            width: 280px; height: 100%;
+            background: rgba(0,0,0,0.95);
+            z-index: 1000;
+            transition: 0.4s;
+            display: flex;
+            flex-direction: column;
+            padding-top: 80px;
+            border-left: 5px solid var(--gta-verde);
+        }
+
+        .nav-overlay.active { right: 0; }
+
+        .nav-overlay a {
+            color: white;
+            text-decoration: none;
+            padding: 20px 30px;
+            font-size: 1.5em;
+            font-family: 'Pricedown', sans-serif;
+            border-bottom: 1px solid #222;
+        }
+
+        /* --- SECCIONES --- */
+        section {
+            padding: 60px 15px;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h2 {
+            font-family: 'Pirata One', cursive;
+            color: var(--blanco);
+            font-size: clamp(2.5rem, 8vw, 3.5rem);
+            border-bottom: 4px solid var(--gta-verde);
+            display: inline-block;
+            margin-bottom: 40px;
+        }
+
+        /* ARTISTAS */
+        .perfiles-grid {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 25px;
+        }
+
+        .perfil-card {
+            background-color: #000;
+            border: 4px solid var(--blanco);
+            padding: 30px;
+            width: 280px;
+            box-shadow: 10px 10px 0px rgba(0,0,0,0.5);
+        }
+
+        .perfil-card img {
+            width: 140px; height: 140px;
+            border: 4px solid var(--gta-verde);
+            object-fit: cover;
+            margin-bottom: 15px;
+        }
+
+        .btn-contacto-artista {
+            display: inline-block;
+            margin-top: 15px;
+            padding: 10px 15px;
+            background: var(--gta-verde);
+            color: white;
+            text-decoration: none;
+            font-weight: bold;
+            font-size: 0.9rem;
+        }
+
+        /* TABLA DE ASESORÍA */
+        .gta-sa-card {
+            background: rgba(0, 0, 0, 0.9);
+            border: 5px solid var(--blanco);
+            padding: 30px;
+            max-width: 550px;
+            margin: 0 auto;
+            box-shadow: 15px 15px 0px #000;
+        }
+
+        .etiqueta-form {
+            font-family: 'Oswald', sans-serif;
+            color: var(--gta-amarillo);
+            text-align: left;
+            font-weight: bold;
+            font-size: 0.9em;
+            margin-bottom: 5px;
+        }
+
+        .entrada-form-sa {
+            width: 100%;
+            background: transparent;
+            border: none;
+            border-bottom: 3px solid #fff;
+            color: white;
+            padding: 12px;
+            font-size: 1.1em;
+            font-family: 'Oswald', sans-serif;
+            outline: none;
+            margin-bottom: 20px;
+            box-sizing: border-box;
+        }
+
+        .btn-enviar-sa {
+            width: 100%;
+            padding: 20px;
+            background: var(--blanco);
+            color: #000;
+            border: none;
+            font-family: 'Pricedown', sans-serif;
+            font-size: 1.8rem;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .btn-enviar-sa:hover { background: var(--gta-verde); color: white; }
+
+        /* CARRUSEL */
+        .carrusel-360-container {
+            width: 100%; height: 200px;
+            overflow: hidden;
+            background: #000;
+            border: 4px solid var(--blanco);
+            display: flex;
+            align-items: center;
+        }
+
+        .carrusel-track { display: flex; animation: scroll 25s linear infinite; }
+        .carrusel-item { width: 150px; height: 150px; margin: 0 10px; flex-shrink: 0; }
+        .carrusel-item img { width: 100%; height: 100%; object-fit: cover; border: 2px solid white; }
+
+        @keyframes scroll {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-50%); }
+        }
+
+        /* GALERIA */
+        .galeria-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 10px;
+        }
+
+        @media (min-width: 768px) {
+            .galeria-grid { grid-template-columns: repeat(4, 1fr); }
+        }
+
+        .galeria-item img { width: 100%; height: 200px; object-fit: cover; border: 3px solid var(--blanco); }
+
+        /* MAPA */
+        .mapa-container {
+            height: 350px;
+            border: 5px solid var(--blanco);
+            margin-top: 20px;
+            overflow: hidden;
+            filter: grayscale(100%) invert(90%);
+        }
+
+        footer { 
+            padding: 40px 20px; 
+            background: #000; 
+            border-top: 6px solid var(--gta-verde); 
+            text-align: center;
+        }
+
+        .respect-text {
+            font-family: 'Pricedown', sans-serif;
+            color: var(--gta-amarillo);
+            font-size: 2rem;
+        }
+
+        /* WHATSAPP FLOTANTE */
+        .whatsapp-float {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            width: 65px;
+            height: 65px;
+            background-color: #25d366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 0 15px rgba(37, 211, 102, 0.8);
+            z-index: 2000;
+            animation: rebote 1.8s infinite;
+        }
+
+        .whatsapp-float img { width: 38px; height: 38px; }
+
+        @keyframes rebote {
+            0%, 40%, 80%, 100% { transform: translateY(0); }
+            20% { transform: translateY(-10px); }
+            60% { transform: translateY(-6px); }
+        }
+
+    </style>
+</head>
+<body>
+
+    <a href="https://wa.me/593987429334?text=Hola%20Tinta%20Sangre!%20Quiero%20información."
+       class="whatsapp-float"
+       target="_blank"
+       aria-label="WhatsApp">
+        <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" alt="WhatsApp">
+    </a>
+
+    <div class="menu-hamburguesa" id="btnMenu">MENU</div>
+
+    <nav class="nav-overlay" id="navMenu">
+        <a href="#" onclick="toggleMenu()">INICIO</a>
+        <a href="#artistas" onclick="toggleMenu()">ARTISTAS</a>
+        <a href="#asesoria" onclick="toggleMenu()">ASESORÍA</a>
+        <a href="#galeria" onclick="toggleMenu()">GALERÍA</a>
+        <a href="#ubicacion" onclick="toggleMenu()">UBICACIÓN</a>
+    </nav>
+
+    <header class="hero">
+        <h1 class="titulo-gta">Tinta Sangre</h1>
+        <p class="subtitulo-hero">STUDIO DE TATUAJES PROFESIONAL</p>
+    </header>
+
+    <section>
+        <h2>Trabajos Recientes</h2>
+        <div class="carrusel-360-container">
+            <div class="carrusel-track">
+    <div class="carrusel-item"><img src="tintasangre/catrina.webp"></div>
+    <div class="carrusel-item"><img src="tintasangre/custom-line-work-tiger-tattoo-and-coverage-of-small-plane-v0-rppm3u7zpjmd1.webp"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (1).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (2).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (3).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (4).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (5).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (6).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (7).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (8).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (9).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (10).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (11).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (12).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (13).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (14).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images.jfif"></div>
+    
+    <div class="carrusel-item"><img src="tintasangre/catrina.webp"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (1).jfif"></div>
+    <div class="carrusel-item"><img src="tintasangre/images (2).jfif"></div>
+</div>
+        </div>
+    </section>
+
+    <section id="artistas">
+        <h2>Nuestros Artistas</h2>
+        <div class="perfiles-grid">
+            <div class="perfil-card">
+                <img src="tintasangre\images.jfif" alt="Luis">
+                <h3>luis Acosta | akoztaart</h3>
+                <p>Artista profesional con amplia trayectoria en el arte del tatuaje</p>
+                <p style="color:var(--gta-amarillo)">Quito, EC</p>
+                <a href="https://wa.me/593984255526" target="_blank" class="btn-contacto-artista">CONTACTAR A LUIS</a>
+            </div>
+            <div class="perfil-card">
+                <img src="tintasangre\istockphoto-1142192548-170667a.jpg" alt="Bendito">
+                <h3>Jason Flores | BENDITO TATTOO</h3>
+                <p>Artista Profesional | Paramédico </p>
+                <p>Cuidando tu piel con arte y seguridad </p>
+                <p style="color:var(--gta-amarillo)">Quito, EC</p>
+                <a href="https://wa.me/593987429334" target="_blank" class="btn-contacto-artista">CONTACTAR A BENDITO</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="asesoria">
+        <div class="gta-sa-card">
+            <h2>Asesoría & Cotización</h2>
+            <div class="fila-form">
+                <div class="etiqueta-form">Nombre del Sujeto</div>
+                <input type="text" id="nombre" class="entrada-form-sa" placeholder="EJ: CJ JOHNSON">
+            </div>
+            <div class="fila-form">
+                <div class="etiqueta-form">Idea del Tatuaje</div>
+                <input type="text" id="idea" class="entrada-form-sa" placeholder="EJ: LEÓN EN EL ANTEBRAZO">
+            </div>
+            <div class="fila-form">
+                <div class="etiqueta-form">Número de Contacto</div>
+                <input type="tel" id="telefono" class="entrada-form-sa" placeholder="TU WHATSAPP">
+            </div>
+            <button class="btn-enviar-sa" onclick="enviarWhatsApp()">ENVIAR CONSULTA</button>
+        </div>
+    </section>
+
+    <section id="ubicacion">
+        <h2>Ubicación Quito</h2>
+        <div class="mapa-container">
+            <iframe 
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3989.7905763529!2d-78.4851!3d-0.1807!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMMKwMTAnNTAuNSJTIDc4wrAyOScwNi40Ilc!5e0!3m2!1ses!2sec!4v1625145000000!5m2!1ses!2sec" 
+                width="100%" height="100%" style="border:0;" allowfullscreen="" loading="lazy">
+            </iframe>
+        </div>
+    </section>
+
+    <section id="galeria">
+        <h2>Galería de Arte</h2>
+        <div class="galeria-grid">
+            <div class="galeria-item"><img src="tintasangre\GALERIA\CCC.jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\DFG.jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\images (4).jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\DSSS.jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\EFE.jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\f2e8464642ea18af1bed59e2f0c0cfc3.jpg"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\f10a4805b493d4cd0e87861dac382ee7.jpg"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\FDG.jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\FGE.jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\Franki.max-1980x1200.format-webp.webp"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\images (1).jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\images (2).jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\images (3).jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\images (12).jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\images (13).jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\SAS.jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\SDD.jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\wer.jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\SS.jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\sfd.jfif"></div>
+            <div class="galeria-item"><img src="tintasangre\GALERIA\eetr.jpg"></div>
+            </div>"
+    </section>
+
+    <footer>
+        <p class="respect-text">MISSION PASSED!</p>
+        <p><b>TINTA SANGRE STUDIO</b></p>
+        <p>Quito, Ecuador - Av. Amazonas y NNUU</p>
+        <p>© 2026 RESPECT +</p>
+    </footer>
+
+    <script>
+        // Menu Hamburguesa
+        const btnMenu = document.getElementById('btnMenu');
+        const navMenu = document.getElementById('navMenu');
+
+        btnMenu.addEventListener('click', toggleMenu);
+
+        function toggleMenu() {
+            navMenu.classList.toggle('active');
+            btnMenu.innerText = navMenu.classList.contains('active') ? 'CERRAR' : 'MENU';
+        }
+
+        // Enviar WhatsApp (Número General vinculado)
+        function enviarWhatsApp() {
+            const nombre = document.getElementById('nombre').value;
+            const idea = document.getElementById('idea').value;
+            const tel = document.getElementById('telefono').value;
+            
+            if(!nombre || !idea) {
+                alert("MISION FALLIDA: COMPLETA LOS DATOS.");
+                return;
+            }
+
+            const mensaje = `Hola Tinta Sangre! Me llamo ${nombre}. Mi número es ${tel}. Me gustaría cotizar un tatuaje: ${idea}`;
+            const link = `https://wa.me/593987429334?text=${encodeURIComponent(mensaje)}`; 
+            window.open(link, '_blank');
+        }
+    </script>
+</body>
+</html>
